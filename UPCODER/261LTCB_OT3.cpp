@@ -1,6 +1,5 @@
 // Author: Nguyễn Ngọc Phú Tỷ (tynnp)
 // GitHub: https://github.com/tynnpdhsp/cp-practice
-// Đúng 4/5 testcase
 
 #include <iostream>
 using namespace std;
