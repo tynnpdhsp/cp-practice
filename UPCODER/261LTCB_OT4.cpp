@@ -21,6 +21,7 @@ int main() {
         a[i].nhan = false;
     }
 
+    // Đề ghi S đánh số từ 0, nhưng có thể test case đánh S từ 1 nên phải trừ 1
     int pos = s - 1, sum = 0, cnt = 0;
     for (int i = 0; i < q; i++) {
         cin >> d >> k;
