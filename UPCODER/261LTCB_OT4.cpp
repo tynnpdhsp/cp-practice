@@ -1,6 +1,5 @@
 // Author: Nguyễn Ngọc Phú Tỷ (tynnp)
 // GitHub: https://github.com/tynnpdhsp/cp-practice
-// Đúng 1/5 testcase
 
 #include <iostream>
 using namespace std;
@@ -22,7 +21,7 @@ int main() {
         a[i].nhan = false;
     }
 
-    int pos = s, sum = 0, cnt = 0;
+    int pos = s - 1, sum = 0, cnt = 0;
     for (int i = 0; i < q; i++) {
         cin >> d >> k;
         k %= n;
