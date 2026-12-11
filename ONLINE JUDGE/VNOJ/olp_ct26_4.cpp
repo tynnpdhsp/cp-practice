@@ -254,7 +254,7 @@ signed main() {
 
 /*
 - f[a][b] của một đoạn = số dãy con của đoạn trùng với t[a..b-1] (f[a][a] = 1), ghép đoạn X rồi Y thì f[a][b] = tổng f_X[a][k] * f_Y[k][b] với a <= k <= b.
-- Giữ S bằng treap ngầm, mỗi nút lưu f của cây con theo cả chiều xuôi và chiều ngược (o cho biết mảng nào là chiều xuôi), đảo một cây con chỉ cần đổi 2 con, lật o và đánh dấu lazy.
+- Giữ S bằng implicit treap, mỗi nút lưu f của cây con theo cả chiều xuôi và chiều ngược (o cho biết mảng nào là chiều xuôi), đảo một cây con chỉ cần đổi 2 con, lật o và đánh dấu lazy.
 - Truy vấn 2 tách đoạn [l, r] ra rồi đảo, lúc tách/ghép chỉ đánh dấu dirty, ghép xong mới tính lại các nút dirty (fix) để mỗi nút chỉ tính 1 lần.
 - Truy vấn 1 đi xuống nút i rồi tính lại ngược lên, truy vấn 3 đi từ gốc xuống và nhân dần vector hàng 0 với f của các cây con nằm trọn trong [l, r].
 - f lưu nén 21 ô phía trên đường chéo, lúc nhân mới bung ra mảng 7x7.
