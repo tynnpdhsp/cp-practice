@@ -19,8 +19,7 @@ const int MAXN = 2e5 + 5;
 const int MOD = 1e9 + 7;
 
 int n, ans;
-int a[MAXN], cnt[MAXN];
-unsigned long long s[MAXN], h[MAXN];
+int a[MAXN], cnt[MAXN], s[MAXN], h[MAXN];
 mt19937_64 rng(time(0));
 
 signed main() {
@@ -33,17 +32,16 @@ signed main() {
     }
 
     for (int i = 1; i <= n; i++) {
-        int v = a[i];
-        unsigned long long x;
+        int v = a[i], x;
 
         if (--cnt[v]) {
-            x = rng();
-            s[v] += x;
+            x = rng() >> 1;
+            s[v] ^= x;
         }
         else
-            x = -s[v];
+            x = s[v];
 
-        h[i] = h[i - 1] + x;
+        h[i] = h[i - 1] ^ x;
     }
 
     sort(h, h + n + 1);
@@ -59,8 +57,8 @@ signed main() {
 }
 
 /*
-- Gán cho mỗi hồ sơ một số ngẫu nhiên 64 bit sao cho tổng các hồ sơ cùng mã bằng 0 (mod 2^64): các lần xuất hiện trước nhận số ngẫu nhiên, lần cuối nhận số đối của tổng các lần trước.
-- Gọi h[i] là tổng các số của i hồ sơ đầu: mã nào có đủ hồ sơ trong đoạn thì đóng góp 0, mã nào thiếu thì đóng góp một số ngẫu nhiên khác 0, nên [l, r] trọn bộ <=> h[r] = h[l - 1] (sai với xác suất không đáng kể).
+- Gán cho mỗi hồ sơ một số ngẫu nhiên sao cho xor các hồ sơ cùng mã bằng 0: các lần xuất hiện trước nhận số ngẫu nhiên, lần cuối nhận xor của các lần trước.
+- Gọi h[i] là xor các số của i hồ sơ đầu: mã nào có đủ hồ sơ trong đoạn thì đóng góp 0, mã nào thiếu thì đóng góp một số ngẫu nhiên khác 0, nên [l, r] trọn bộ <=> h[r] = h[l - 1] (sai với xác suất không đáng kể).
 - Đếm số cặp bằng nhau trong h[0..n]: sort rồi cộng c * (c - 1) / 2 cho mỗi nhóm c giá trị bằng nhau.
 - Độ phức tạp O(n log n).
 */
