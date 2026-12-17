@@ -4,16 +4,16 @@
 #include <iostream>
 using namespace std;
 
-char c;
-int a[26];
-
 int main() {
-    while (cin >> c)
-        a[c - 'a']++;
-
-    for (int i = 0; i < 26; i++) 
-        if (a[i]) 
-            cout << char(i + 'a') << ':' << a[i] << endl;
+    int cnt[150] = {};
+    char c;
+    
+    while (cin >> c) 
+        cnt[c]++;
+    
+    for (int i = 0; i < 150; i++)
+        if (cnt[i] > 0) 
+            cout << (char) i << ":" << cnt[i] << endl;
     
     return 0;
 }
