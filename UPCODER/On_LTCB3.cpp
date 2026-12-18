@@ -9,15 +9,36 @@ int main() {
     cin >> a >> b >> c;
     
     int max = a; 
-    if( max < b) max = b;
-    if (max < c) max = c;
+    
+    if( max < b) {
+        max = b;
+    }
+    
+    if (max < c) {
+        max = c;
+    }
 
-    int max_nhi = -999;
-    if (max_nhi < a && a < max) max_nhi = a;
-    if (max_nhi < b && b < max) max_nhi = b;
-    if (max_nhi < c && c < max) max_nhi = c;
+    int max2 = -999;
+    
+    if (max2 < a && a < max) {
+        max2 = a;
+    }
+    
+    if (max2 < b && b < max) {
+        max2 = b;
+    }
+    
+    if (max2 < c && c < max) {
+        max2 = c;
+    }
 
-    cout << max_nhi;
-    cout << (max_nhi % 2 == 0 ? " la so chan" : " la so le");
+    cout << max2;
+    
+    if (max2 % 2 == 0) {
+        cout << " la so chan";
+    } else {
+        cout << " la so le";
+    }
+
     return 0;
 }
