@@ -9,15 +9,24 @@ int main() {
     cin >> n >> k;
     
     int a[n];
-    for (int &x : a) cin >> x;
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
     
     for (int i = 0; i <= n - k; i++) {
         int check = 0;
-        for (int j = i; j < i + k - 1; j++)
-            check += (a[j] <= a[j+1]);
-        ans += check == k-1;
+        
+        for (int j = i; j < i + k - 1; j++) {
+            if (a[j] <= a[j + 1]) {
+                check++;
+            }
+        }
+        
+        if (check == k - 1) {
+            ans++;
+        }
     }
-            
+    
     cout << ans;
     return 0;
 }
