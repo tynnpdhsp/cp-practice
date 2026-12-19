@@ -5,19 +5,22 @@
 using namespace std;
 
 int main() {
-    int n, check[1001] = {0};
+    int n, x, check[1001] = {};
     cin >> n;
     
     while (n--) {
-        int tmp;
-        cin >> tmp;
-        check[tmp]++;
+        cin >> x;
+        check[x]++;
     }
     
     int ans = 0;
-    for (int i = 0; i < 1001; i++)
-        ans += check[i] > 1;
-        
+    
+    for (int i = 0; i < 1001; i++) {
+        if (check[i] > 1) {
+            ans++;
+        }
+    }
+    
     cout << ans;
     return 0;
 }
