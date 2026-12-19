@@ -12,13 +12,18 @@ int main() {
     int n, ans = 0;
     cin >> n;
     
-    ToaDo list[n];
-    for (auto &e : list)
-        cin >> e.x >> e.y;
-        
-    for (int i = 0; i < n; i++)
-        for (int j = i + 1; j < n; j++)
-            ans += list[i].y == list[j].y;
+    ToaDo a[n];
+    for (int i = 0; i < n; i++) {
+        cin >> a[i].x >> a[i].y;
+    }
+    
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (a[i].y == a[j].y) {
+                ans++;
+            }
+        }
+    }
     
     cout << ans;
     return 0;
