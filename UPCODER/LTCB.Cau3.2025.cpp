@@ -15,19 +15,15 @@ int main() {
 
     int dai = 1;
     int kq = 1;
-    int k = 0;
 
     for (int i = 1; i < n; i++) {
-        if (a[i] <= a[i-1]) {
-            dai = i - k;
-            kq = max(kq, dai);
-            k = i;
+        if (a[i-1] < a[i]) {
+            dai++;
+        } else {
+            dai = 1;
         }
 
-        if (i == n - 1) {
-            dai = i - k + 1;
-            kq = max(kq, dai);
-        }
+        kq = max(kq, dai);
     }
 
     cout << kq;
