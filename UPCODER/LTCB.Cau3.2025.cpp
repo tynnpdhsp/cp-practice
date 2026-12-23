@@ -8,21 +8,22 @@ int main() {
     int n;
     cin >> n;
 
-    int a[n];
-    for (int i = 0; i < n; i++) {
-        cin >> a[i];
-    }
+    int a, b;
+    
+    cin >> a;
 
     int dai = 1;
     int kq = 1;
 
     for (int i = 1; i < n; i++) {
-        if (a[i-1] < a[i]) {
+        cin >> b;
+        
+        if (a < b) 
             dai++;
-        } else {
+        else 
             dai = 1;
-        }
 
+        a = b;
         kq = max(kq, dai);
     }
 
