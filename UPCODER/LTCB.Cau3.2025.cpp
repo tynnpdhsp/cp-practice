@@ -12,19 +12,19 @@ int main() {
     
     cin >> a;
 
-    int dai = 1;
+    int len = 1;
     int kq = 1;
 
     for (int i = 1; i < n; i++) {
         cin >> b;
         
         if (a < b) 
-            dai++;
+            len++;
         else 
-            dai = 1;
+            len = 1;
 
         a = b;
-        kq = max(kq, dai);
+        kq = max(kq, len);
     }
 
     cout << kq;
