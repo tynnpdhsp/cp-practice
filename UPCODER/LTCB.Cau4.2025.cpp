@@ -4,33 +4,28 @@
 #include <iostream>
 using namespace std;
 
-struct HangHoa {
-    int maSo;
-    long long soLuong;
-    long long donGia;
-};
-
 int main() {
     int n;
     cin >> n;
 
-    HangHoa a[n];
     long long tonggt = 0;
     int mahhmax = 0;
     long long hhmax = 0;
+    
+    long long x, y, z;
 
     for (int i = 0; i < n; i++) {
-        cin >> a[i].maSo >> a[i].soLuong >> a[i].donGia;
+        cin >> x >> y >> z;
 
-        if (a[i].soLuong != 0) {
-            long long tt = a[i].soLuong * a[i].donGia;
+        if (y != 0) {
+            long long tt = y * z;
             tonggt += tt;
-            cout << "(" << a[i].maSo << ", " << a[i].soLuong << ", " << a[i].donGia << ", " << tt << ")\n";
+            cout << "(" << x << ", " << y << ", " << z << ", " << tt << ")\n";
         }
 
-        if (hhmax < a[i].soLuong) {
-            hhmax = a[i].soLuong;
-            mahhmax = a[i].maSo;
+        if (hhmax < y) {
+            hhmax = y;
+            mahhmax = x;
         }
     }
 
